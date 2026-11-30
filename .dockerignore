@@ -1,0 +1,14 @@
+node_modules
+.next
+dist
+.git
+.env
+.env.*
+!.env.example
+docs
+.superpowers
+.taste-skill
+test-results
+playwright-report
+tests
+src/generated

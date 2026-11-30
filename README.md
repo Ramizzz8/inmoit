@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# INMOIT
 
-## Getting Started
+Web de una agencia inmobiliaria de Valencia: catálogo con filtros, fichas con «pedir visita» sobre la agenda real del agente, tasador al momento que capta vendedores y panel para los agentes.
 
-First, run the development server:
+> INMOIT es una agencia ficticia creada como demostración. Las viviendas, los precios y los agentes no son reales; las fotos son ilustrativas y tienen licencia libre (ver `/creditos`).
+
+## Qué hace
+
+- **Comprar:** catálogo filtrable por barrio, tipo, precio, habitaciones y extras, con los filtros en la URL. Ficha con galería a pantalla completa (teclado y gestos), datos, barrio y viviendas parecidas.
+- **Pedir visita:** calendario con los huecos libres del agente (laborables, de 10:00 a 14:00 y de 16:30 a 19:30, hora de Madrid). Si dos personas eligen el mismo hueco a la vez, solo una lo consigue (índice único en la base de datos).
+- **Vender:** tasador en tres pasos que calcula el rango con el precio por m² de las viviendas del barrio y guarda al vendedor para que le llame su agente.
+- **Formularios seguros:** validación con Zod en el servidor, campo trampa para bots y límite de 5 envíos por hora y por IP (se guarda una huella cifrada, no la IP).
+
+## Tecnología
+
+Next.js 16 (App Router, Server Components y Server Actions) · React 19 · TypeScript · Tailwind CSS 4 · Motion · Prisma 7 con MySQL/MariaDB · Zod · Vitest · Playwright · Docker.
+
+## Arrancar en local
 
 ```bash
+cp .env.example .env        # y rellena las URL de MySQL
+npm install
+npx prisma migrate dev
+npm run seed                # 6 barrios, 5 agentes y 22 viviendas de ejemplo
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pruebas
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm test                    # lógica y base de datos (usa TEST_DATABASE_URL)
+npm run e2e                 # recorridos en el navegador
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Despliegue
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`Dockerfile` genera una imagen `standalone`. Al arrancar, `docker/arranque.sh` aplica las migraciones y siembra los datos si la base está vacía. `scripts/restaurar-demo.sh` deja la demo como nueva cada noche.
