@@ -13,6 +13,7 @@ export type Filtros = {
   terraza?: true;
   ascensor?: true;
   garaje?: true;
+  vendidas?: true;
   orden?: Orden;
 };
 
@@ -44,7 +45,7 @@ export function parseFiltros(sp: Sp, barrios: string[]): Filtros {
   if (hab !== undefined) f.habitaciones = hab;
   const m2 = entero(sp.metros_min, 2000);
   if (m2 !== undefined) f.metrosMin = m2;
-  for (const k of ["terraza", "ascensor", "garaje"] as const) {
+  for (const k of ["terraza", "ascensor", "garaje", "vendidas"] as const) {
     if (si(sp[k])) f[k] = true;
   }
   const orden = uno(sp.orden);
@@ -64,6 +65,7 @@ export function aQuery(f: Filtros): string {
   if (f.terraza) p.set("terraza", "1");
   if (f.ascensor) p.set("ascensor", "1");
   if (f.garaje) p.set("garaje", "1");
+  if (f.vendidas) p.set("vendidas", "1");
   if (f.orden && f.orden !== "novedad") p.set("orden", f.orden);
   const s = p.toString();
   return s ? `?${s}` : "";
