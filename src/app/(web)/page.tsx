@@ -3,8 +3,11 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { claseBoton } from "@/componentes/Boton";
 import { TarjetaVivienda } from "@/componentes/TarjetaVivienda";
+import { type BarrioPortada, BarriosHorizontal } from "@/componentes/animacion/BarriosHorizontal";
+import { CintaVendidas, type Vendida } from "@/componentes/animacion/CintaVendidas";
 import { destacadas } from "@/lib/consultas";
 import { prisma } from "@/lib/db";
+import { precioM2Barrio } from "@/lib/tasador";
 
 // Cinco colores sacados de la ciudad, de claro a oscuro: cada uno es el fondo de la sección a la que lleva.
 // En escritorio, la muestra se abre al pasar por encima y enseña su foto.
@@ -37,11 +40,35 @@ const PASOS = [
   },
 ];
 
+const PREGUNTAS: [string, string][] = [
+  [
+    "¿Cobráis algo a quien compra?",
+    "No. Nuestros honorarios los paga quien vende y vienen escritos en el encargo desde el primer día. Tú pagas la casa, los impuestos y la notaría, y te los calculamos antes de la reserva.",
+  ],
+  [
+    "¿Cuánto tarda en confirmarse una visita?",
+    "Nada: el hueco que eliges en la ficha sale de la agenda del agente y queda reservado al momento. Te llega la confirmación y, la víspera, un recordatorio.",
+  ],
+  [
+    "¿Puedo ver una casa fuera de horario?",
+    "Sí, a primera hora o al salir del trabajo. Escríbenos y el agente del barrio busca un hueco contigo; los sábados por la mañana también enseñamos casas.",
+  ],
+  [
+    "¿Me ayudáis con la hipoteca?",
+    "Te dejamos en cada ficha la cuota orientativa con el Euríbor del día y te ponemos en contacto con dos brókers independientes. No cobramos por ello ni nos llevamos comisión.",
+  ],
+  [
+    "¿Qué pasa si hay varias ofertas por la misma casa?",
+    "Se las presentamos todas a quien vende, por escrito y con fecha. Te avisamos si hay otra oferta, sin decirte su importe, para que decidas si mejoras la tuya.",
+  ],
+];
+
+const DIA = 86_400_000;
 const abierta = "md:group-hover:opacity-100 md:group-focus-visible:opacity-100";
 
 export default async function Portada() {
   await connection();
-  const [casas, barrios] = await Promise.all([
+  const [casas, filasBarrios, vendidas, agentes] = await Promise.all([
     destacadas(),
     prisma.barrio.findMany({
       orderBy: { nombre: "asc" },
@@ -50,36 +77,76 @@ export default async function Portada() {
         nombre: true,
         texto: true,
         foto: true,
-        _count: { select: { viviendas: { where: { situacion: { not: "VENDIDA" } } } } },
+        precioM2Ref: true,
+        agente: { select: { nombre: true } },
+        viviendas: { where: { situacion: { not: "VENDIDA" } }, select: { precio: true, metros: true } },
       },
     }),
+    prisma.vivienda.findMany({
+      where: { situacion: "VENDIDA", vendidaEn: { not: null } },
+      orderBy: { vendidaEn: "desc" },
+      take: 8,
+      select: { slug: true, precio: true, publicadaEn: true, vendidaEn: true, barrio: { select: { nombre: true } } },
+    }),
+    prisma.agente.findMany({
+      orderBy: { id: "asc" },
+      select: { slug: true, nombre: true, cargo: true, foto: true },
+    }),
   ]);
+
+  const barrios: BarrioPortada[] = filasBarrios.map((b) => ({
+    slug: b.slug,
+    nombre: b.nombre,
+    texto: b.texto,
+    foto: b.foto,
+    precioM2: precioM2Barrio(b.viviendas, b.precioM2Ref),
+    casas: b.viviendas.length,
+    agente: b.agente.nombre,
+  }));
+  const cinta: Vendida[] = vendidas.map((v) => ({
+    slug: v.slug,
+    barrio: v.barrio.nombre,
+    precio: v.precio,
+    dias: Math.max(1, Math.round((v.vendidaEn!.getTime() - v.publicadaEn.getTime()) / DIA)),
+  }));
 
   return (
     <>
       <section className="grid min-h-svh gap-2 bg-cal p-2 md:grid-cols-12 md:gap-0 md:p-2.5" aria-label="Portada">
-        <div className="relative h-[64svh] overflow-hidden rounded-inmoit md:col-span-10 md:h-[calc(100svh-20px)]">
+        <div className="persiana relative h-[64svh] overflow-hidden rounded-inmoit md:col-span-10 md:h-[calc(100svh-20px)]">
           <Image
             src="/fotos/ciudad/portada.webp"
             alt="Vista de Valencia desde lo alto, con los tejados y el puerto al fondo"
             fill
             priority
             sizes="(min-width: 768px) 84vw, 100vw"
-            className="object-cover"
+            className="persiana-foto object-cover"
           />
           <div className="absolute inset-x-0 top-0 h-[60%] bg-gradient-to-b from-noche/55 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-noche/60 to-transparent" />
           <h1 className="display absolute inset-x-0 top-[22%] px-6 text-center text-[12vw] text-white md:top-[18%] md:text-gigante">
-            Tu casa
-            <br />
-            en Valencia
+            <span className="linea">
+              <span style={{ "--i": 0 } as React.CSSProperties}>Tu casa</span>
+            </span>{" "}
+            <span className="linea">
+              <span style={{ "--i": 1 } as React.CSSProperties}>en Valencia</span>
+            </span>
           </h1>
-          <p className="absolute bottom-9 left-7 hidden max-w-[34ch] text-[1.125rem] leading-snug text-white md:block">
+          <p
+            className="aparecer absolute bottom-9 left-7 hidden max-w-[30ch] text-[1.125rem] leading-snug text-white lg:block"
+            style={{ "--retraso": "1.1s" } as React.CSSProperties}
+          >
             Pisos, áticos y casas en seis barrios de la ciudad. Visitas en el día y tasación gratis al momento.
           </p>
-          <div className="absolute inset-x-0 bottom-6 flex justify-center gap-3 md:bottom-9">
-            <Link href="/viviendas" className={claseBoton("claro")}>
-              Ver viviendas
+          <div
+            className="aparecer absolute inset-x-4 bottom-6 grid grid-cols-2 gap-3 sm:inset-x-auto sm:left-1/2 sm:w-[26rem] sm:-translate-x-1/2 md:bottom-9 lg:right-7 lg:left-auto lg:translate-x-0"
+            style={{ "--retraso": "0.95s" } as React.CSSProperties}
+          >
+            <Link href="/viviendas" className={claseBoton("claro", "w-full justify-center")}>
+              Busco casa
+            </Link>
+            <Link href="/vender#tasador" className={claseBoton("claro", "w-full justify-center")}>
+              Vendo mi casa
             </Link>
           </div>
         </div>
@@ -125,42 +192,9 @@ export default async function Portada() {
         </ul>
       </section>
 
-      <section id="barrios" className="marco scroll-mt-20 bg-piedra py-24" aria-labelledby="titulo-barrios">
-        <div className="grid gap-6 md:grid-cols-12">
-          <h2 id="titulo-barrios" className="display text-titulo md:col-span-6">
-            Seis barrios,
-            <br />
-            seis maneras de vivir
-          </h2>
-          <p className="max-w-[44ch] text-entrada leading-snug md:col-span-5 md:col-start-8 md:self-end">
-            Del casco antiguo a la playa. Elige por dónde quieres pasear el domingo y te enseñamos lo que hay a la venta.
-          </p>
-        </div>
-        <ul className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {barrios.map((b) => (
-            <li key={b.slug}>
-              <Link href={`/viviendas?barrio=${b.slug}`} className="group block">
-                <span className="relative block aspect-[4/3] overflow-hidden rounded-inmoit">
-                  <Image
-                    src={b.foto}
-                    alt={`Una calle de ${b.nombre}`}
-                    fill
-                    sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                </span>
-                <span className="mt-5 flex items-baseline justify-between gap-4">
-                  <span className="display text-[2rem]">{b.nombre}</span>
-                  <span className="shrink-0 text-[1rem] tabular-nums">
-                    {b._count.viviendas} {b._count.viviendas === 1 ? "casa" : "casas"} →
-                  </span>
-                </span>
-                <span className="mt-2 line-clamp-3 block max-w-[46ch] text-[1rem] text-tinta/85">{b.texto}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <CintaVendidas vendidas={cinta} />
+
+      <BarriosHorizontal barrios={barrios} />
 
       <section id="como-trabajamos" className="marco scroll-mt-20 bg-azulejo py-24 text-white" aria-labelledby="titulo-como">
         <div className="grid gap-6 md:grid-cols-12">
@@ -182,13 +216,64 @@ export default async function Portada() {
             </li>
           ))}
         </ol>
-        <div className="mt-14 flex flex-wrap gap-3">
-          <Link href="/viviendas" className={claseBoton("claro")}>
-            Buscar casa
-          </Link>
-          <Link href="/vender#tasador" className={claseBoton("linea", "border-white/70 text-white hover:bg-white hover:text-azulejo")}>
-            Calcular cuánto vale la mía
-          </Link>
+      </section>
+
+      <section id="equipo" className="marco scroll-mt-20 bg-cal py-24" aria-labelledby="titulo-equipo">
+        <div className="grid gap-6 md:grid-cols-12">
+          <h2 id="titulo-equipo" className="display text-titulo md:col-span-6">
+            Cinco agentes,
+            <br />
+            cinco teléfonos
+          </h2>
+          <p className="max-w-[44ch] text-entrada leading-snug md:col-span-5 md:col-start-8 md:self-end">
+            Sin centralita: cada barrio tiene una persona que lo conoce y que coge el teléfono. Escríbele directamente.
+          </p>
+        </div>
+        <ul className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+          {agentes.map((a) => (
+            <li key={a.slug} className="border-t border-tinta/20 pt-5">
+              <Image src={a.foto} alt="" width={64} height={64} unoptimized className="size-16 rounded-full" />
+              <p className="mt-4 text-entrada font-medium">{a.nombre}</p>
+              <p className="text-[1rem] text-tinta/75">{a.cargo}</p>
+            </li>
+          ))}
+        </ul>
+        <Link href="/contacto#equipo" className="mt-12 inline-block text-[1.0625rem] underline underline-offset-4 hover:text-azulejo">
+          Teléfonos y correos del equipo →
+        </Link>
+      </section>
+
+      <section className="marco grid gap-12 bg-cal-2 py-24 md:grid-cols-12" aria-labelledby="titulo-preguntas">
+        <div className="md:col-span-6">
+          <h2 id="titulo-preguntas" className="display text-titulo">
+            Lo que nos preguntan
+          </h2>
+          <div className="mt-10 space-y-7">
+            {PREGUNTAS.map(([p, r]) => (
+              <details key={p} className="group border-b border-tinta/15 pb-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[1.25rem] [&::-webkit-details-marker]:hidden">
+                  {p}
+                  <span aria-hidden className="text-terracota transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 max-w-[52ch] text-tinta/85">{r}</p>
+              </details>
+            ))}
+          </div>
+          <div className="mt-12 flex flex-wrap gap-3">
+            <Link href="/viviendas" className={claseBoton("primario")}>
+              Buscar casa
+            </Link>
+            <Link href="/vender#tasador" className={claseBoton("linea")}>
+              Calcular cuánto vale la mía
+            </Link>
+          </div>
+        </div>
+        <div className="relative md:col-span-5 md:col-start-8">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-inmoit md:sticky md:top-24">
+            <Image src="/fotos/interiores/salon-10.webp" alt="Salón luminoso de una de nuestras casas" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+          </div>
         </div>
       </section>
     </>

@@ -1,5 +1,6 @@
 import { Cabecera } from "@/componentes/Cabecera";
 import { Pie } from "@/componentes/Pie";
+import { CursorVer } from "@/componentes/animacion/CursorVer";
 
 export default function LayoutWeb({ children }: { children: React.ReactNode }) {
   return (
@@ -10,6 +11,7 @@ export default function LayoutWeb({ children }: { children: React.ReactNode }) {
       <Cabecera />
       <main id="contenido">{children}</main>
       <Pie />
+      <CursorVer />
     </>
   );
 }

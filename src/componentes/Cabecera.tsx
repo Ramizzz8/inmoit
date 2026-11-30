@@ -55,7 +55,7 @@ export function Cabecera() {
               {e.texto}
             </Link>
           ))}
-          <Link href="/vender#tasador" className={claseBoton(sobreFoto ? "claro" : "primario", "min-h-11 px-5")}>
+          <Link href="/vender#tasador" className={claseBoton(sobreFoto ? "claro" : "primario", "min-h-11 whitespace-nowrap px-5")}>
             ¿Cuánto vale mi casa?
           </Link>
         </nav>

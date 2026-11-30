@@ -76,6 +76,58 @@ body {
   outline-offset: 3px;
 }
 
+/* Portada: la foto se abre como una persiana (de abajo arriba) y se asienta. */
+@keyframes persiana {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes asentar {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+.persiana {
+  animation: persiana 1.1s cubic-bezier(0.77, 0, 0.18, 1) both;
+}
+.persiana-foto {
+  animation: asentar 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Titular por líneas: cada línea sube desde detrás de su máscara. */
+@keyframes subir-linea {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+.linea {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.linea > span {
+  display: block;
+  animation: subir-linea 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(0.55s + var(--i, 0) * 0.12s);
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.aparecer {
+  animation: aparecer 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--retraso, 0.9s);
+}
+
+/* Cinta de vendidas: dos copias seguidas que se desplazan media anchura. */
+@keyframes cinta {
+  to { transform: translateX(-50%); }
+}
+.cinta {
+  animation: cinta 40s linear infinite;
+}
+.cinta:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -84,5 +136,9 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  /* Sin movimiento la cinta se queda quieta y se puede recorrer a mano. */
+  .cinta {
+    animation: none !important;
   }
 }
