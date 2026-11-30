@@ -1,0 +1,488 @@
+{
+  "/fotos/barrios/benimaclet.webp": {
+    "titulo": "Plaça de Benimaclet",
+    "autor": "Joanbanjo",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "fuente": "https://commons.wikimedia.org/w/index.php?curid=10658824",
+    "proveedor": "wikimedia",
+    "credito": "«Plaça de Benimaclet», Joanbanjo, CC BY-SA 3.0"
+  },
+  "/fotos/barrios/cabanyal.webp": {
+    "titulo": "Playa de El Cabanyal (Valencia) 02",
+    "autor": "Manuel M. Vicente from Spain",
+    "licencia": "CC BY 2.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "fuente": "https://commons.wikimedia.org/w/index.php?curid=1602631",
+    "proveedor": "wikimedia",
+    "credito": "«Playa de El Cabanyal (Valencia) 02», Manuel M. Vicente from Spain, CC BY 2.0"
+  },
+  "/fotos/barrios/campanar.webp": {
+    "titulo": "Alquerias de Campanar, Valencia 02",
+    "autor": "19Tarrestnom65",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fuente": "https://commons.wikimedia.org/w/index.php?curid=68675669",
+    "proveedor": "wikimedia",
+    "credito": "«Alquerias de Campanar, Valencia 02», 19Tarrestnom65, CC BY-SA 4.0"
+  },
+  "/fotos/barrios/ciutat-vella.webp": {
+    "titulo": "Plaza de la Virgen, Valencia, España, 2014-06-30, DD 163",
+    "autor": "Diego Delso",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "fuente": "https://commons.wikimedia.org/w/index.php?curid=34946190",
+    "proveedor": "wikimedia",
+    "credito": "«Plaza de la Virgen, Valencia, España, 2014-06-30, DD 163», Diego Delso, CC BY-SA 3.0"
+  },
+  "/fotos/barrios/el-carmen.webp": {
+    "titulo": "Torres de Serranos - septiembre 2021",
+    "autor": "Rhospano",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fuente": "https://commons.wikimedia.org/w/index.php?curid=110591675",
+    "proveedor": "wikimedia",
+    "credito": "«Torres de Serranos - septiembre 2021», Rhospano, CC BY-SA 4.0"
+  },
+  "/fotos/barrios/ruzafa.webp": {
+    "titulo": "Mercado Ruzafa",
+    "autor": "Javisoar",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+    "fuente": "https://commons.wikimedia.org/w/index.php?curid=12467237",
+    "proveedor": "wikimedia",
+    "credito": "«Mercado Ruzafa», Javisoar, CC0 1.0"
+  },
+  "/fotos/ciudad/balcon-ruzafa.webp": {
+    "titulo": "Edificio Francisco Sancho Calle Ruzafa 03",
+    "autor": "19Tarrestnom65",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fuente": "https://commons.wikimedia.org/w/index.php?curid=68119189",
+    "proveedor": "wikimedia",
+    "credito": "«Edificio Francisco Sancho Calle Ruzafa 03», 19Tarrestnom65, CC BY-SA 4.0"
+  },
+  "/fotos/ciudad/calle-cabanyal.webp": {
+    "titulo": "Mercado del Cabanyal, Valencia 05",
+    "autor": "19Tarrestnom65",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fuente": "https://commons.wikimedia.org/w/index.php?curid=129286112",
+    "proveedor": "wikimedia",
+    "credito": "«Mercado del Cabanyal, Valencia 05», 19Tarrestnom65, CC BY-SA 4.0"
+  },
+  "/fotos/ciudad/mercado-central.webp": {
+    "titulo": "El Mercado Central - Valencia",
+    "autor": "Tatiana.albani",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/es/deed.en/",
+    "fuente": "https://commons.wikimedia.org/w/index.php?curid=28025449",
+    "proveedor": "wikimedia",
+    "credito": "«El Mercado Central - Valencia», Tatiana.albani, CC BY-SA 3.0"
+  },
+  "/fotos/ciudad/panorama.webp": {
+    "titulo": "Old city of Valencia Skyline from Serrans Towers",
+    "autor": "Carlesmari",
+    "licencia": "CC BY 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "fuente": "https://commons.wikimedia.org/w/index.php?curid=4755323",
+    "proveedor": "wikimedia",
+    "credito": "«Old city of Valencia Skyline from Serrans Towers», Carlesmari, CC BY 3.0"
+  },
+  "/fotos/ciudad/portada.webp": {
+    "titulo": "Valencia Skyline",
+    "autor": "Mukeber",
+    "licencia": "CC BY 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "fuente": "https://commons.wikimedia.org/w/index.php?curid=154417077",
+    "proveedor": "wikimedia",
+    "credito": "«Valencia Skyline», Mukeber, CC BY 4.0"
+  },
+  "/fotos/ciudad/torres-de-serranos.webp": {
+    "titulo": "Valencia - Torres de Serranos 01",
+    "autor": "Mihael Grmek",
+    "licencia": "CC BY-SA 3.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "fuente": "https://commons.wikimedia.org/w/index.php?curid=30884370",
+    "proveedor": "wikimedia",
+    "credito": "«Valencia - Torres de Serranos 01», Mihael Grmek, CC BY-SA 3.0"
+  },
+  "/fotos/interiores/cocina-01.webp": {
+    "titulo": "Kitchen Stove",
+    "autor": "Jordan Sanchez",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/kitchen-stove-T79SNT9MGV",
+    "proveedor": "stocksnap",
+    "credito": "«Kitchen Stove», Jordan Sanchez, CC0 1.0"
+  },
+  "/fotos/interiores/cocina-02.webp": {
+    "titulo": "Kitchen Sink",
+    "autor": "The Pic Pac",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/kitchen-sink-L07UXRLREE",
+    "proveedor": "stocksnap",
+    "credito": "«Kitchen Sink», The Pic Pac, CC0 1.0"
+  },
+  "/fotos/interiores/cocina-03.webp": {
+    "titulo": "Kitchen Stove",
+    "autor": "Jens Johnsson",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/kitchen-stove-5SBBBGM9KH",
+    "proveedor": "stocksnap",
+    "credito": "«Kitchen Stove», Jens Johnsson, CC0 1.0"
+  },
+  "/fotos/interiores/cocina-04.webp": {
+    "titulo": "Kitchen Sink",
+    "autor": "Jim DiGritz",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/kitchen-sink-VO57T4JVJU",
+    "proveedor": "stocksnap",
+    "credito": "«Kitchen Sink», Jim DiGritz, CC0 1.0"
+  },
+  "/fotos/interiores/despacho-01.webp": {
+    "titulo": "Apartment Bed",
+    "autor": "Medhat Ayad",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/apartment-bed-EGXWIV409M",
+    "proveedor": "stocksnap",
+    "credito": "«Apartment Bed», Medhat Ayad, CC0 1.0"
+  },
+  "/fotos/interiores/despacho-02.webp": {
+    "titulo": "Home Office",
+    "autor": "Matt Bango",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/home-office-YODJNTOBN9",
+    "proveedor": "stocksnap",
+    "credito": "«Home Office», Matt Bango, CC0 1.0"
+  },
+  "/fotos/interiores/despacho-03.webp": {
+    "titulo": "Home Office",
+    "autor": "Kristin Hardwick",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/home-office-D3OTBIDS9X",
+    "proveedor": "stocksnap",
+    "credito": "«Home Office», Kristin Hardwick, CC0 1.0"
+  },
+  "/fotos/interiores/despacho-04.webp": {
+    "titulo": "Home Office",
+    "autor": "Matt Bango",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/home-office-TTSZNHYKJD",
+    "proveedor": "stocksnap",
+    "credito": "«Home Office», Matt Bango, CC0 1.0"
+  },
+  "/fotos/interiores/detalle-01.webp": {
+    "titulo": "House Home",
+    "autor": "Kari Shea",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/house-home-6M49G7YDLK",
+    "proveedor": "stocksnap",
+    "credito": "«House Home», Kari Shea, CC0 1.0"
+  },
+  "/fotos/interiores/detalle-02.webp": {
+    "titulo": "House Interior",
+    "autor": "Tim Wright",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/house-interior-XCOZ3XTV7M",
+    "proveedor": "stocksnap",
+    "credito": "«House Interior», Tim Wright, CC0 1.0"
+  },
+  "/fotos/interiores/detalle-03.webp": {
+    "titulo": "Home House",
+    "autor": "Mike Birdy",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/home-house-UO87523H3M",
+    "proveedor": "stocksnap",
+    "credito": "«Home House», Mike Birdy, CC0 1.0"
+  },
+  "/fotos/interiores/detalle-04.webp": {
+    "titulo": "Bicycle Road",
+    "autor": "donterase",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/bicycle-road-MWL2LBZHBB",
+    "proveedor": "stocksnap",
+    "credito": "«Bicycle Road», donterase, CC0 1.0"
+  },
+  "/fotos/interiores/detalle-05.webp": {
+    "titulo": "House Kitchen",
+    "autor": "Jaros%u0142aw%20Ceborski",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/house-kitchen-PST1NUKHXP",
+    "proveedor": "stocksnap",
+    "credito": "«House Kitchen», Jaros%u0142aw%20Ceborski, CC0 1.0"
+  },
+  "/fotos/interiores/detalle-06.webp": {
+    "titulo": "Kitchen Teapot",
+    "autor": "Matt Bango",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/kitchen-teapot-ND9JSEK2QN",
+    "proveedor": "stocksnap",
+    "credito": "«Kitchen Teapot», Matt Bango, CC0 1.0"
+  },
+  "/fotos/interiores/detalle-07.webp": {
+    "titulo": "Book Interior",
+    "autor": "Candace McDaniel",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/book-interior-KLXLJSBKJI",
+    "proveedor": "stocksnap",
+    "credito": "«Book Interior», Candace McDaniel, CC0 1.0"
+  },
+  "/fotos/interiores/detalle-08.webp": {
+    "titulo": "Bathroom Sink",
+    "autor": "Dan Watson",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/bathroom-sink-D3901L7G93",
+    "proveedor": "stocksnap",
+    "credito": "«Bathroom Sink», Dan Watson, CC0 1.0"
+  },
+  "/fotos/interiores/dormitorio-01.webp": {
+    "titulo": "Bedroom Bed",
+    "autor": "Jay Mantri",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/bedroom-bed-12B5400E80",
+    "proveedor": "stocksnap",
+    "credito": "«Bedroom Bed», Jay Mantri, CC0 1.0"
+  },
+  "/fotos/interiores/dormitorio-02.webp": {
+    "titulo": "Bedroom Bed",
+    "autor": "Mary Whitney",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/bedroom-bed-XWI13131WH",
+    "proveedor": "stocksnap",
+    "credito": "«Bedroom Bed», Mary Whitney, CC0 1.0"
+  },
+  "/fotos/interiores/dormitorio-03.webp": {
+    "titulo": "Bedroom Bed",
+    "autor": "Mary Whitney",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/bedroom-bed-9R85GU3I2P",
+    "proveedor": "stocksnap",
+    "credito": "«Bedroom Bed», Mary Whitney, CC0 1.0"
+  },
+  "/fotos/interiores/dormitorio-04.webp": {
+    "titulo": "Bed Bedroom",
+    "autor": "Kelly Ishmael",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/bed-bedroom-UJCTKDCTXC",
+    "proveedor": "stocksnap",
+    "credito": "«Bed Bedroom», Kelly Ishmael, CC0 1.0"
+  },
+  "/fotos/interiores/dormitorio-05.webp": {
+    "titulo": "Free bedroom interior design",
+    "autor": "Autor desconocido",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://www.rawpixel.com/image/5903851/photo-image-public-domain-interior-free",
+    "proveedor": "rawpixel",
+    "credito": "«Free bedroom interior design», autor desconocido, CC0 1.0"
+  },
+  "/fotos/interiores/dormitorio-06.webp": {
+    "titulo": "Bedroom interior design",
+    "autor": "Autor desconocido",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://www.rawpixel.com/image/5920688/photo-image-public-domain-house-home",
+    "proveedor": "rawpixel",
+    "credito": "«Bedroom interior design», autor desconocido, CC0 1.0"
+  },
+  "/fotos/interiores/dormitorio-07.webp": {
+    "titulo": "Bedroom Clean",
+    "autor": "Burst",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/bedroom-clean-OE0F9BHXJQ",
+    "proveedor": "stocksnap",
+    "credito": "«Bedroom Clean», Burst, CC0 1.0"
+  },
+  "/fotos/interiores/fachada-01.webp": {
+    "titulo": "Building Balconies",
+    "autor": "The Building Envelope",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/building-balconies-H8SXFODO3W",
+    "proveedor": "stocksnap",
+    "credito": "«Building Balconies», The Building Envelope, CC0 1.0"
+  },
+  "/fotos/interiores/fachada-02.webp": {
+    "titulo": "Building Balconies",
+    "autor": "Bob Richards",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/building-balconies-ABILLLTDMM",
+    "proveedor": "stocksnap",
+    "credito": "«Building Balconies», Bob Richards, CC0 1.0"
+  },
+  "/fotos/interiores/fachada-03.webp": {
+    "titulo": "Building Balconies",
+    "autor": "The Building Envelope",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/building-balconies-TE5QHUXOBR",
+    "proveedor": "stocksnap",
+    "credito": "«Building Balconies», The Building Envelope, CC0 1.0"
+  },
+  "/fotos/interiores/fachada-04.webp": {
+    "titulo": "Building Balconies",
+    "autor": "The Building Envelope",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/building-balconies-E01IN3DKNM",
+    "proveedor": "stocksnap",
+    "credito": "«Building Balconies», The Building Envelope, CC0 1.0"
+  },
+  "/fotos/interiores/salon-01.webp": {
+    "titulo": "Living Room",
+    "autor": "Dan Gold",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/living-room-BI0P6D3WL9",
+    "proveedor": "stocksnap",
+    "credito": "«Living Room», Dan Gold, CC0 1.0"
+  },
+  "/fotos/interiores/salon-02.webp": {
+    "titulo": "House Home",
+    "autor": "Joshua Ness",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/house-home-CLD6T4J9VZ",
+    "proveedor": "stocksnap",
+    "credito": "«House Home», Joshua Ness, CC0 1.0"
+  },
+  "/fotos/interiores/salon-03.webp": {
+    "titulo": "Home House",
+    "autor": "Breather",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/home-house-87ONRC5PWV",
+    "proveedor": "stocksnap",
+    "credito": "«Home House», Breather, CC0 1.0"
+  },
+  "/fotos/interiores/salon-04.webp": {
+    "titulo": "House Home",
+    "autor": "Mike Birdy",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/house-home-6KJ12UWOKQ",
+    "proveedor": "stocksnap",
+    "credito": "«House Home», Mike Birdy, CC0 1.0"
+  },
+  "/fotos/interiores/salon-05.webp": {
+    "titulo": "Interior Design",
+    "autor": "Kristin Hardwick",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/interior-design-HIH67XC5G0",
+    "proveedor": "stocksnap",
+    "credito": "«Interior Design», Kristin Hardwick, CC0 1.0"
+  },
+  "/fotos/interiores/salon-06.webp": {
+    "titulo": "House Interior",
+    "autor": "Justin Schüler",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/house-interior-NF6P1OX124",
+    "proveedor": "stocksnap",
+    "credito": "«House Interior», Justin Schüler, CC0 1.0"
+  },
+  "/fotos/interiores/salon-07.webp": {
+    "titulo": "Interior Living",
+    "autor": "Jaros%u0142aw%20Ceborski",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/interior-living-6SMA09U7Y8",
+    "proveedor": "stocksnap",
+    "credito": "«Interior Living», Jaros%u0142aw%20Ceborski, CC0 1.0"
+  },
+  "/fotos/interiores/salon-08.webp": {
+    "titulo": "Coffee Table",
+    "autor": "Kristin Hardwick",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/coffee-table-8JQITZ05LX",
+    "proveedor": "stocksnap",
+    "credito": "«Coffee Table», Kristin Hardwick, CC0 1.0"
+  },
+  "/fotos/interiores/salon-09.webp": {
+    "titulo": "House Interior",
+    "autor": "Kari Shea",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/house-interior-W36Z806O9S",
+    "proveedor": "stocksnap",
+    "credito": "«House Interior», Kari Shea, CC0 1.0"
+  },
+  "/fotos/interiores/salon-10.webp": {
+    "titulo": "Couch Furniture",
+    "autor": "Kristin Hardwick",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/couch-furniture-TQNWBTLHLY",
+    "proveedor": "stocksnap",
+    "credito": "«Couch Furniture», Kristin Hardwick, CC0 1.0"
+  },
+  "/fotos/interiores/salon-11.webp": {
+    "titulo": "House Home",
+    "autor": "Simon Rae",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/house-home-29PH3DAQ7C",
+    "proveedor": "stocksnap",
+    "credito": "«House Home», Simon Rae, CC0 1.0"
+  },
+  "/fotos/interiores/salon-12.webp": {
+    "titulo": "House Home",
+    "autor": "Simon Rae",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://stocksnap.io/photo/house-home-IZQN4O2E8X",
+    "proveedor": "stocksnap",
+    "credito": "«House Home», Simon Rae, CC0 1.0"
+  },
+  "/fotos/interiores/salon-13.webp": {
+    "titulo": "Free living room interior design",
+    "autor": "Autor desconocido",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://www.rawpixel.com/image/5917348/image-frame-light-public-domain",
+    "proveedor": "rawpixel",
+    "credito": "«Free living room interior design», autor desconocido, CC0 1.0"
+  },
+  "/fotos/interiores/salon-14.webp": {
+    "titulo": "Free living room interior design",
+    "autor": "Autor desconocido",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://www.rawpixel.com/image/5927053/photo-image-frame-light-public-domain",
+    "proveedor": "rawpixel",
+    "credito": "«Free living room interior design», autor desconocido, CC0 1.0"
+  },
+  "/fotos/interiores/salon-15.webp": {
+    "titulo": "Free dining room interior design",
+    "autor": "Autor desconocido",
+    "licencia": "CC0 1.0",
+    "licenciaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "fuente": "https://www.rawpixel.com/image/5925977/photo-image-frame-light-public-domain",
+    "proveedor": "rawpixel",
+    "credito": "«Free dining room interior design», autor desconocido, CC0 1.0"
+  }
+}
