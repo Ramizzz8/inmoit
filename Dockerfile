@@ -11,6 +11,8 @@ RUN npm ci
 FROM base AS build
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# Solo para compilar: ninguna página consulta la base durante el build
+ENV DATABASE_URL=mysql://build:build@localhost:3306/build
 RUN npx prisma generate \
  && npm run build \
  && for s in seed seed-si-vacia; do \
