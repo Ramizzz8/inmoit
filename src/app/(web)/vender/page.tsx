@@ -13,6 +13,33 @@ export const metadata: Metadata = {
 
 const DIA = 24 * 60 * 60 * 1000;
 
+const PASOS = [
+  {
+    cuando: "La primera semana",
+    titulo: "Vemos tu casa y le ponemos precio",
+    texto:
+      "El agente de tu barrio la visita contigo, ajusta el precio con lo que se ha vendido cerca y hace las fotos y el plano. Tú no pagas nada por adelantado.",
+    foto: "/fotos/interiores/salon-07.webp",
+    alt: "Salón luminoso con suelo de madera",
+  },
+  {
+    cuando: "Desde el primer día a la venta",
+    titulo: "Visitas en la agenda del agente",
+    texto:
+      "Cada interesado elige hueco en la ficha de tu casa y tú recibes en tu correo quién ha ido y qué le ha parecido. Si no puedes estar, enseñamos nosotros.",
+    foto: "/fotos/interiores/detalle-01.webp",
+    alt: "Butaca junto a la ventana de un salón",
+  },
+  {
+    cuando: "Al final",
+    titulo: "Oferta, arras y notaría",
+    texto:
+      "Revisamos la oferta y la hipoteca del comprador, preparamos el contrato de arras y te acompañamos a la firma. Cobramos solo entonces.",
+    foto: "/fotos/interiores/detalle-07.webp",
+    alt: "Libros y una pluma sobre una mesa junto a la ventana",
+  },
+];
+
 const PREGUNTAS = [
   [
     "¿Cuánto cobráis?",
@@ -70,32 +97,31 @@ export default async function Vender() {
       </section>
 
       <section className="marco py-24" aria-labelledby="titulo-como">
-        <div className="grid gap-12 md:grid-cols-12">
-          <h2 id="titulo-como" className="display text-titulo md:col-span-6 md:col-start-7">
+        <div className="grid gap-6 md:grid-cols-12">
+          <h2 id="titulo-como" className="display text-titulo md:col-span-6">
             Cómo vendemos
           </h2>
-          <figure className="relative aspect-[3/4] overflow-hidden rounded-inmoit md:col-span-4 md:row-start-1">
-            <Image src="/fotos/interiores/salon-07.webp" alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-          </figure>
-          <p className="max-w-[36ch] md:col-span-4 md:col-start-6 md:row-start-2 md:-mt-40">
-            <strong className="font-medium">La primera semana</strong>, el agente de tu barrio ve la casa, ajusta el precio con lo que se ha
-            vendido cerca y hace las fotos y el plano.
-          </p>
-          <figure className="relative aspect-square overflow-hidden rounded-inmoit md:col-span-3 md:col-start-6 md:row-start-3 md:-mt-16">
-            <Image src="/fotos/interiores/detalle-03.webp" alt="" fill sizes="(min-width: 768px) 25vw, 100vw" className="object-cover" />
-          </figure>
-          <p className="max-w-[36ch] md:col-span-3 md:col-start-10 md:row-start-3 md:-mt-16">
-            <strong className="font-medium">Desde el primer día</strong>, cada interesado elige hueco en la agenda del agente y tú ves en tu
-            correo quién ha ido y qué ha dicho.
-          </p>
-          <figure className="relative aspect-[16/10] overflow-hidden rounded-inmoit md:col-span-5 md:col-start-8 md:row-start-4">
-            <Image src="/fotos/interiores/salon-14.webp" alt="" fill sizes="(min-width: 768px) 42vw, 100vw" className="object-cover" />
-          </figure>
-          <p className="max-w-[36ch] md:col-span-4 md:col-start-3 md:row-start-4 md:self-center">
-            <strong className="font-medium">Al final</strong>, revisamos la oferta, las arras y la hipoteca del comprador, y te acompañamos a la
-            notaría.
+          <p className="max-w-[44ch] text-entrada leading-snug md:col-span-5 md:col-start-8 md:self-end">
+            De la primera visita del agente a la firma en la notaría, sin que tengas que perseguir a nadie.
           </p>
         </div>
+
+        <ol className="mt-16 space-y-16 md:space-y-24">
+          {PASOS.map((p, i) => (
+            <li key={p.cuando} className="grid items-center gap-8 md:grid-cols-12">
+              <figure
+                className={`relative aspect-[4/3] overflow-hidden rounded-inmoit md:col-span-6 ${i % 2 ? "md:col-start-7" : "md:col-start-1"} md:row-start-1`}
+              >
+                <Image src={p.foto} alt={p.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+              </figure>
+              <div className={`md:col-span-5 md:row-start-1 ${i % 2 ? "md:col-start-1" : "md:col-start-8"}`}>
+                <p className="text-pequeno text-tinta-suave">{p.cuando}</p>
+                <h3 className="display mt-3 text-[clamp(1.75rem,1.3rem+1.6vw,2.75rem)]">{p.titulo}</h3>
+                <p className="mt-4 max-w-[42ch]">{p.texto}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
 
         <dl className="mt-24 grid gap-8 border-t border-linea pt-10 sm:grid-cols-3">
           <div>
