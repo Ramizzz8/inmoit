@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { prisma } from "@/lib/db";
 import { procesarFoto, MAX_FOTO } from "@/lib/fotos";
 import {
+  anadirFoto,
   cambiarClave,
   cambiarEstadoVendedor,
   cambiarEstadoVisita,
@@ -138,6 +139,17 @@ describe("panel de agentes", () => {
     const r = await cambiarClave(demo, "loquesea", "nueva-clave-larga");
     expect(r.ok).toBe(false);
     expect(r.mensaje).toMatch(/cuenta de ejemplo/);
+  });
+
+  it("la cuenta de ejemplo no sube fotos (se verían en la web pública)", async () => {
+    const v = await prisma.vivienda.findFirstOrThrow();
+    const png = await sharp({ create: { width: 40, height: 30, channels: 3, background: "#c33" } }).png().toBuffer();
+    const antes = await prisma.foto.count({ where: { viviendaId: v.id } });
+    const r = await anadirFoto(demo, v.id, png);
+    expect(r.ok).toBe(false);
+    expect(r.mensaje).toMatch(/cuenta de ejemplo/);
+    expect(await prisma.foto.count({ where: { viviendaId: v.id } })).toBe(antes);
+    expect((await anadirFoto(real, v.id, png)).ok).toBe(true);
   });
 
   it("una cuenta normal cambia la contraseña si sabe la actual", async () => {

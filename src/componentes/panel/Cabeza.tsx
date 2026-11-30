@@ -15,7 +15,7 @@ export function Cabeza({ titulo, detalle, children }: { titulo: string; detalle?
 
 export function Pestanas({ opciones, actual }: { opciones: { href: string; texto: string; clave: string }[]; actual: string }) {
   return (
-    <nav className="mb-5 inline-flex gap-1 rounded-lg bg-cal-2 p-1 text-[0.9375rem]" aria-label="Filtro">
+    <nav className="mb-5 inline-flex max-w-full flex-wrap gap-1 rounded-lg bg-cal-2 p-1 text-[0.9375rem]" aria-label="Filtro">
       {opciones.map((o) => (
         <a
           key={o.clave}

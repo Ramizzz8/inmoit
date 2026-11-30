@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "./db";
 import { erroresPorCampo, esDuplicado, texto, type Estado } from "./formularios";
 import { TIPOS } from "./filtros";
+import { guardarSubida, procesarFoto } from "./fotos";
 
 export type Quien = { id: number; email: string; nombre: string; esDemo: boolean };
 
@@ -189,6 +190,67 @@ export async function cambiarClave(quien: Quien, actual: string, nueva: string):
   if (!u || !(await bcrypt.compare(actual, u.hash))) return { ok: false, errores: { actual: "La contraseña actual no es correcta" } };
   await prisma.usuario.update({ where: { id: u.id }, data: { hash: await bcrypt.hash(nueva, 10) } });
   return { ok: true, mensaje: "Contraseña cambiada." };
+}
+
+type Contacto = {
+  nombre: string;
+  telefono: string;
+  email: string;
+  mensaje?: string | null;
+};
+
+/**
+ * La cuenta de ejemplo la abre cualquiera: de las personas reales que piden visita o tasación
+ * solo enseña el nombre de pila y la inicial. Los datos sembrados (correos @example.com) se ven enteros.
+ */
+export function privadoParaDemo<T extends Contacto>(c: T, esDemo: boolean): T {
+  if (!esDemo || c.email.toLowerCase().endsWith("@example.com")) return c;
+  const [nombre, apellido] = c.nombre.trim().split(/\s+/);
+  return {
+    ...c,
+    nombre: apellido ? `${nombre} ${apellido[0]}.` : nombre,
+    telefono: "Oculto en la cuenta de ejemplo",
+    email: "Oculto en la cuenta de ejemplo",
+    mensaje: "mensaje" in c ? null : undefined,
+  };
+}
+
+/** Añade una foto a una vivienda. La cuenta de ejemplo no sube fotos: saldrían en la web pública. */
+export async function anadirFoto(
+  quien: Quien,
+  id: number,
+  datos: Buffer,
+): Promise<Estado> {
+  if (quien.esDemo)
+    return {
+      ok: false,
+      mensaje:
+        "La cuenta de ejemplo no sube fotos: se verían en la web pública. Prueba a ordenarlas o borrarlas.",
+    };
+  const v = await prisma.vivienda.findUnique({
+    where: { id },
+    select: { _count: { select: { fotos: true } } },
+  });
+  if (!v) return { ok: false, mensaje: "Esa vivienda ya no existe." };
+  if (v._count.fotos >= 20)
+    return { ok: false, mensaje: "Máximo 20 fotos por vivienda." };
+  let foto;
+  try {
+    foto = await procesarFoto(datos);
+  } catch (err) {
+    return { ok: false, mensaje: (err as Error).message };
+  }
+  const ruta = await guardarSubida(foto.nombre, foto.webp);
+  await prisma.foto.create({
+    data: {
+      viviendaId: id,
+      ruta,
+      orden: v._count.fotos,
+      credito: `Foto de la agencia (subida por ${quien.nombre})`,
+      ilustrativa: false,
+    },
+  });
+  return { ok: true, mensaje: "Foto añadida." };
 }
 
 const DIA = 24 * 60 * 60 * 1000;

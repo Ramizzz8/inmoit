@@ -5,9 +5,9 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { exigirAgente, signIn, signOut } from "@/auth";
 import { prisma } from "@/lib/db";
-import { borrarSubida, guardarSubida, procesarFoto } from "@/lib/fotos";
+import { borrarSubida } from "@/lib/fotos";
 import { texto, type Estado } from "@/lib/formularios";
-import { cambiarClave, cambiarEstadoVendedor, cambiarEstadoVisita, guardarVivienda } from "@/lib/panel";
+import { anadirFoto, cambiarClave, cambiarEstadoVendedor, cambiarEstadoVisita, guardarVivienda } from "@/lib/panel";
 
 // Acceso
 
@@ -75,24 +75,11 @@ export async function borrarCasa(f: FormData) {
 
 export async function subirFoto(_e: Estado, f: FormData): Promise<Estado> {
   const quien = await exigirAgente();
-  const id = Number(texto(f, "id"));
   const archivo = f.get("foto");
   if (!(archivo instanceof File) || archivo.size === 0) return { ok: false, mensaje: "Elige una foto." };
-  const v = await prisma.vivienda.findUnique({ where: { id }, select: { _count: { select: { fotos: true } } } });
-  if (!v) return { ok: false, mensaje: "Esa vivienda ya no existe." };
-  if (v._count.fotos >= 20) return { ok: false, mensaje: "Máximo 20 fotos por vivienda." };
-  let foto;
-  try {
-    foto = await procesarFoto(Buffer.from(await archivo.arrayBuffer()));
-  } catch (err) {
-    return { ok: false, mensaje: (err as Error).message };
-  }
-  const ruta = await guardarSubida(foto.nombre, foto.webp);
-  await prisma.foto.create({
-    data: { viviendaId: id, ruta, orden: v._count.fotos, credito: `Foto de la agencia (subida por ${quien.nombre})`, ilustrativa: false },
-  });
-  revalidatePath("/", "layout");
-  return { ok: true, mensaje: "Foto añadida." };
+  const r = await anadirFoto(quien, Number(texto(f, "id")), Buffer.from(await archivo.arrayBuffer()));
+  if (r.ok) revalidatePath("/", "layout");
+  return r;
 }
 
 export async function moverFoto(f: FormData) {

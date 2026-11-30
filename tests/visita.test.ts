@@ -94,4 +94,14 @@ describe("registrarVisita", () => {
     expect(r.ok).toBe(false);
     expect(r.mensaje).toMatch(/vendida/);
   });
+
+  it("los intentos con errores no gastan el límite de la hora", async () => {
+    const misma = "10.9.9.9";
+    for (let k = 0; k < 6; k++) {
+      const r = await registrarVisita(datos({ email: "mal" }), { ip: misma, ahora });
+      expect(r.errores?.email).toBeTruthy();
+    }
+    const bien = await registrarVisita(datos(), { ip: misma, ahora });
+    expect(bien.ok).toBe(true);
+  });
 });

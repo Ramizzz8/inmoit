@@ -2,7 +2,7 @@ import { z } from "zod";
 import { prisma } from "./db";
 import { email, erroresPorCampo, esDuplicado, type Estado, nombre, privacidad, telefono, texto } from "./formularios";
 import { huecosLibres } from "./huecos";
-import { permitido } from "./limite";
+import { apuntarEnvio, permitido } from "./limite";
 import { diaLargo, hora } from "./formato";
 
 const esquema = z.object({
@@ -24,7 +24,8 @@ export async function registrarVisita(f: FormData, ctx: { ip: string; ahora?: Da
   // Campo trampa: los bots lo rellenan; respondemos como si nada.
   if (texto(f, "empresa").trim() !== "") return { ok: true, mensaje: "Hemos recibido tu petición." };
 
-  if (!(await permitido(ctx.ip, "visita", ahora))) {
+  // Los intentos con errores no cuentan: solo se apunta lo que se guarda.
+  if (!(await permitido(ctx.ip, "visita", ahora, false))) {
     return { ok: false, mensaje: "Has enviado demasiadas peticiones. Prueba dentro de una hora o llámanos.", datos };
   }
 
@@ -55,6 +56,7 @@ export async function registrarVisita(f: FormData, ctx: { ip: string; ahora?: Da
     if (esDuplicado(e)) return { ok: false, errores: { inicio: "Ese hueco ya no está libre: alguien lo acaba de reservar. Elige otro." }, datos };
     throw e;
   }
+  await apuntarEnvio(ctx.ip, "visita", ahora);
 
   return { ok: true, mensaje: `Te esperamos el ${diaLargo(inicio)} a las ${hora(inicio)}.` };
 }

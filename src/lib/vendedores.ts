@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { prisma } from "./db";
 import { email, erroresPorCampo, type Estado, nombre, privacidad, telefono, texto } from "./formularios";
-import { permitido } from "./limite";
+import { apuntarEnvio, permitido } from "./limite";
 import { COEF_ESTADO, type DatosTasacion, factores, precioM2Barrio, tasar, type Tasacion } from "./tasador";
 import { euros } from "./formato";
 
@@ -57,7 +57,7 @@ export async function registrarVendedor(f: FormData, ctx: { ip: string; ahora?: 
     ]),
   );
   if (texto(f, "empresa").trim() !== "") return { ok: true, mensaje: "Gracias, te llamamos pronto." };
-  if (!(await permitido(ctx.ip, "vendedor", ctx.ahora))) {
+  if (!(await permitido(ctx.ip, "vendedor", ctx.ahora, false))) {
     return { ok: false, mensaje: "Has enviado demasiadas peticiones. Prueba dentro de una hora o llámanos.", datos };
   }
 
@@ -90,6 +90,7 @@ export async function registrarVendedor(f: FormData, ctx: { ip: string; ahora?: 
       franja: c.data.franja,
     },
   });
+  await apuntarEnvio(ctx.ip, "vendedor", ctx.ahora);
   return {
     ok: true,
     mensaje: `Te llamamos ${c.data.franja === "cualquiera" ? "en cuanto podamos" : FRANJAS[c.data.franja].toLowerCase()} para afinar la tasación (${euros(t.rango.minimo)} – ${euros(t.rango.maximo)}) y, si quieres, verla en persona.`,

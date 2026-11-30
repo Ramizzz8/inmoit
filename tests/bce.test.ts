@@ -60,4 +60,18 @@ describe("Euríbor del BCE", () => {
     await ultimoEuribor({ traer: contar, ahora: new Date("2026-12-02T10:00:00Z") });
     expect(llamadas).toBe(2);
   });
+
+  it("si el BCE no responde, no vuelve a esperarle durante una hora", async () => {
+    let llamadas = 0;
+    const caida = async (): Promise<string> => {
+      llamadas++;
+      throw new Error("sin red");
+    };
+    const ahora = new Date("2026-12-01T09:00:00Z");
+    await Promise.all([ultimoEuribor({ traer: caida, ahora }), ultimoEuribor({ traer: caida, ahora })]);
+    await ultimoEuribor({ traer: caida, ahora: new Date("2026-12-01T09:40:00Z") });
+    expect(llamadas).toBe(1);
+    await ultimoEuribor({ traer: caida, ahora: new Date("2026-12-01T10:05:00Z") });
+    expect(llamadas).toBe(2);
+  });
 });

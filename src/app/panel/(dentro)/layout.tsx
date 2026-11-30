@@ -36,7 +36,7 @@ export default async function LayoutPanel({ children }: { children: React.ReactN
         </div>
       </header>
       <div className="mx-auto grid max-w-[1400px] gap-6 px-4 py-6 md:grid-cols-[200px_1fr] md:px-6 md:py-8">
-        <aside className="md:sticky md:top-6 md:self-start">
+        <aside className="min-w-0 md:sticky md:top-6 md:self-start">
           <NavPanel pendientes={{ visitas, vendedores }} />
         </aside>
         <main className="min-w-0">{children}</main>

@@ -2,9 +2,10 @@ import Link from "next/link";
 import { estadoVisita } from "@/acciones/panel";
 import { Cabeza, Pestanas, Vacio } from "@/componentes/panel/Cabeza";
 import { SelectorEstado } from "@/componentes/panel/SelectorEstado";
+import { exigirAgente } from "@/auth";
 import { prisma } from "@/lib/db";
 import { diaLargo, hora } from "@/lib/formato";
-import { ESTADOS_VISITA } from "@/lib/panel";
+import { ESTADOS_VISITA, privadoParaDemo } from "@/lib/panel";
 import { desdeMadrid, enMadrid } from "@/lib/zona";
 
 export const metadata = { title: "Visitas" };
@@ -21,7 +22,8 @@ export default async function Visitas({ searchParams }: { searchParams: Promise<
   const pasadas = ver === "pasadas";
   const h = enMadrid(new Date());
   const hoy = desdeMadrid(h.anio, h.mes, h.dia, 0, 0);
-  const visitas = await prisma.visita.findMany({
+  const quien = await exigirAgente();
+  const visitas = (await prisma.visita.findMany({
     where: { inicio: pasadas ? { lt: hoy } : { gte: hoy } },
     orderBy: { inicio: pasadas ? "desc" : "asc" },
     take: 200,
@@ -29,7 +31,7 @@ export default async function Visitas({ searchParams }: { searchParams: Promise<
       vivienda: { select: { slug: true, titulo: true, barrio: { select: { nombre: true } } } },
       agente: { select: { nombre: true } },
     },
-  });
+  })).map((x) => privadoParaDemo(x, quien.esDemo));
 
   // Agrupadas por día (hora de Madrid).
   const dias = new Map<string, typeof visitas>();

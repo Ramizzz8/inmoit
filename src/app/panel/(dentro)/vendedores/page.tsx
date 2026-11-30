@@ -1,9 +1,10 @@
 import { estadoVendedor } from "@/acciones/panel";
 import { Cabeza, Pestanas, Vacio } from "@/componentes/panel/Cabeza";
 import { SelectorEstado } from "@/componentes/panel/SelectorEstado";
+import { exigirAgente } from "@/auth";
 import { prisma } from "@/lib/db";
 import { euros, fecha, hora } from "@/lib/formato";
-import { ESTADOS_CASA, ESTADOS_VENDEDOR } from "@/lib/panel";
+import { ESTADOS_CASA, ESTADOS_VENDEDOR, privadoParaDemo } from "@/lib/panel";
 import { FRANJAS } from "@/lib/vendedores";
 
 export const metadata = { title: "Vendedores" };
@@ -23,12 +24,13 @@ const ABIERTOS = ["NUEVO", "CONTACTADO", "TASACION_AGENDADA"] as const;
 export default async function Vendedores({ searchParams }: { searchParams: Promise<{ ver?: string }> }) {
   const { ver } = await searchParams;
   const cerrados = ver === "cerrados";
-  const lista = await prisma.vendedor.findMany({
+  const quien = await exigirAgente();
+  const lista = (await prisma.vendedor.findMany({
     where: { estado: cerrados ? { notIn: [...ABIERTOS] } : { in: [...ABIERTOS] } },
     orderBy: { creadoEn: "desc" },
     take: 200,
     include: { barrio: { select: { nombre: true, agente: { select: { nombre: true } } } } },
-  });
+  })).map((x) => privadoParaDemo(x, quien.esDemo));
 
   return (
     <>

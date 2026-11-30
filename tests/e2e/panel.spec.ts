@@ -50,7 +50,7 @@ test("cambiar el estado de una visita y de un vendedor", async ({ page }) => {
   await expect(page.getByRole("status").filter({ hasText: "Guardado" }).first()).toBeVisible();
 });
 
-test("crear una vivienda, subir fotos y borrarla", async ({ page }) => {
+test("crear una vivienda, intentar subir una foto y borrarla", async ({ page }) => {
   await entrarDemo(page);
   await page.goto("/panel/viviendas/nueva");
   await page.getByRole("button", { name: "Crear vivienda" }).click();
@@ -72,20 +72,12 @@ test("crear una vivienda, subir fotos y borrarla", async ({ page }) => {
   await expect(page).toHaveURL(/\/panel\/viviendas\/\d+\?nueva=1/);
   await expect(page.getByRole("heading", { name: titulo })).toBeVisible();
 
-  // Un JPEG real se acepta y se convierte.
+  // La cuenta de ejemplo no sube fotos: saldrían en la web pública (la conversión se prueba en panel.test.ts).
   const jpg = await sharp({ create: { width: 1200, height: 900, channels: 3, background: "#b14e2c" } }).jpeg().toBuffer();
   await page.getByLabel("Foto nueva").setInputFiles({ name: "salon.jpg", mimeType: "image/jpeg", buffer: jpg });
   await page.getByRole("button", { name: "Subir foto" }).click();
-  await expect(page.getByText("Foto añadida.")).toBeVisible();
-  await expect(page.getByText("Fotos (1)")).toBeVisible();
-  const ruta = await page.locator("#titulo-fotos").locator("xpath=ancestor::section").locator("img").first().getAttribute("src");
-  expect(decodeURIComponent(ruta ?? "")).toMatch(/\/media\/[a-f0-9]{32}\.webp/);
-
-  // Un texto con extensión .jpg se rechaza.
-  await page.getByLabel("Foto nueva").setInputFiles({ name: "falsa.jpg", mimeType: "image/jpeg", buffer: Buffer.from("no soy una foto") });
-  await page.getByRole("button", { name: "Subir foto" }).click();
-  await expect(page.getByText("Solo se admiten fotos JPEG, PNG o WebP.")).toBeVisible();
-  await expect(page.getByText("Fotos (1)")).toBeVisible();
+  await expect(page.getByText(/La cuenta de ejemplo no sube fotos/)).toBeVisible();
+  await expect(page.getByText("Fotos (0)")).toBeVisible();
 
   page.on("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Borrar vivienda" }).click();
