@@ -4,6 +4,7 @@ const PUERTO = 3100;
 
 export default defineConfig({
   testDir: "tests/e2e",
+  globalSetup: "./tests/e2e/preparar.ts",
   timeout: 60_000,
   fullyParallel: false,
   workers: 1,
