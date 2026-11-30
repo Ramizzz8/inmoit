@@ -5,7 +5,7 @@ import { prisma } from "./db";
 
 export const INCLUIR_TARJETA = {
   barrio: { select: { nombre: true, slug: true } },
-  fotos: { orderBy: { orden: "asc" }, take: 1, select: { ruta: true } },
+  fotos: { orderBy: { orden: "asc" }, take: 1, select: { ruta: true, ilustrativa: true } },
 } satisfies Prisma.ViviendaInclude;
 
 type ConTarjeta = Prisma.ViviendaGetPayload<{ include: typeof INCLUIR_TARJETA }>;
@@ -24,6 +24,7 @@ export function aTarjeta(v: ConTarjeta): ViviendaTarjeta & { lat: number; lng: n
     barrio: { nombre: v.barrio.nombre },
     barrioSlug: v.barrio.slug,
     portada: v.fotos[0]?.ruta ?? "/fotos/ciudad/portada.webp",
+    ilustrativa: v.fotos[0]?.ilustrativa ?? true,
     lat: v.lat,
     lng: v.lng,
   };

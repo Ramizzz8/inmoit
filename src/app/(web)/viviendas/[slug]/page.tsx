@@ -11,7 +11,10 @@ import { ESTADO_TEXTO, SITUACION_TEXTO, TIPO_TEXTO } from "@/datos/agencia";
 import { aTarjeta, INCLUIR_TARJETA } from "@/lib/consultas";
 import { prisma } from "@/lib/db";
 import { euros, fecha, numero } from "@/lib/formato";
+import { CREDITOS } from "@/datos/creditos";
 import { huecosDeAgente } from "@/lib/visitas";
+
+const SIN_FOTO = "/fotos/ciudad/portada.webp";
 
 const cargar = cache(async (slug: string) =>
   prisma.vivienda.findUnique({
@@ -94,7 +97,15 @@ export default async function Ficha({ params }: PageProps<"/viviendas/[slug]">) 
             <p className="text-pequeno text-tinta-suave">{numero(v.precio / v.metros)} €/m²</p>
           </div>
         </div>
-        <Galeria fotos={v.fotos.map((f) => ({ ruta: f.ruta, credito: f.credito }))} titulo={v.titulo} slug={v.slug} />
+        <Galeria
+          fotos={
+            v.fotos.length
+              ? v.fotos.map((f) => ({ ruta: f.ruta, credito: f.credito, ilustrativa: f.ilustrativa }))
+              : [{ ruta: SIN_FOTO, credito: CREDITOS[SIN_FOTO]?.credito ?? "", ilustrativa: true }]
+          }
+          titulo={v.titulo}
+          slug={v.slug}
+        />
       </div>
 
       <div className="marco mt-14 grid gap-14 pb-24 lg:grid-cols-12">
@@ -114,7 +125,7 @@ export default async function Ficha({ params }: PageProps<"/viviendas/[slug]">) 
               </div>
             ))}
           </dl>
-          <p className="mt-4 text-pequeno text-tinta-suave">Publicada el {fecha(v.publicadaEn)}. Las fotos son ilustrativas.</p>
+          <p className="mt-4 text-pequeno text-tinta-suave">Publicada el {fecha(v.publicadaEn)}.{v.fotos.some((f) => !f.ilustrativa) ? "" : " Las fotos son ilustrativas."}</p>
 
           <h2 className="display mt-14 text-[2rem]">El barrio</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ImagenIlustrativa } from "../Etiqueta";
 
-type Foto = { ruta: string; credito: string };
+type Foto = { ruta: string; credito: string; ilustrativa: boolean };
 
 export function Galeria({ fotos, titulo, slug }: { fotos: Foto[]; titulo: string; slug: string }) {
   const [abierta, setAbierta] = useState<number | null>(null);
@@ -53,7 +53,7 @@ export function Galeria({ fotos, titulo, slug }: { fotos: Foto[]; titulo: string
             className="object-cover"
             style={{ viewTransitionName: `foto-${slug}` }}
           />
-          <ImagenIlustrativa className="absolute bottom-3 left-3" />
+          {principal.ilustrativa && <ImagenIlustrativa className="absolute bottom-3 left-3" />}
         </button>
         {resto.slice(0, 2).map((f, i) => (
           <button
@@ -116,7 +116,7 @@ export function Galeria({ fotos, titulo, slug }: { fotos: Foto[]; titulo: string
               <button type="button" onClick={() => mover(-1)} className="min-h-11 px-3 text-[1rem]" aria-label="Foto anterior">
                 ← Anterior
               </button>
-              <p className="hidden text-pequeno text-cal/70 md:block">Imagen ilustrativa · {fotos[abierta].credito}</p>
+              <p className="hidden text-pequeno text-cal/70 md:block">{fotos[abierta].ilustrativa ? "Imagen ilustrativa · " : ""}{fotos[abierta].credito}</p>
               <button type="button" onClick={() => mover(1)} className="min-h-11 px-3 text-[1rem]" aria-label="Foto siguiente">
                 Siguiente →
               </button>

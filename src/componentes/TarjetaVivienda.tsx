@@ -16,6 +16,7 @@ export type ViviendaTarjeta = {
   situacion: keyof typeof SITUACION_TEXTO;
   barrio: { nombre: string };
   portada: string;
+  ilustrativa?: boolean;
 };
 
 export function TarjetaVivienda({ v, prioridad = false, tamanos }: { v: ViviendaTarjeta; prioridad?: boolean; tamanos?: string }) {
@@ -44,7 +45,7 @@ export function TarjetaVivienda({ v, prioridad = false, tamanos }: { v: Vivienda
             <span />
           )}
         </div>
-        <ImagenIlustrativa className="absolute bottom-3 left-3 opacity-90" />
+        {v.ilustrativa !== false && <ImagenIlustrativa className="absolute bottom-3 left-3 opacity-90" />}
       </div>
       <div className="mt-4 flex items-baseline justify-between gap-4">
         <p className="display text-[clamp(1.75rem,1.4rem+1vw,2.25rem)] tabular-nums">{euros(v.precio)}</p>
