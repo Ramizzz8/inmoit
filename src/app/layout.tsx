@@ -1,29 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const display = localFont({
+  src: "../fuentes/Gambarino-Regular.woff2",
+  variable: "--fuente-display",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const texto = localFont({
+  src: [
+    { path: "../fuentes/GeneralSans-Regular.woff2", weight: "400" },
+    { path: "../fuentes/GeneralSans-Medium.woff2", weight: "500" },
+  ],
+  variable: "--fuente-texto",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "INMOIT · Inmobiliaria en Valencia",
-  description: "Compra y vende tu casa en Valencia: catálogo, visitas y tasación al momento.",
+  metadataBase: new URL(process.env.SITIO_URL ?? "http://localhost:3000"),
+  title: { default: "INMOIT · Inmobiliaria en Valencia", template: "%s · INMOIT" },
+  description:
+    "Compra y vende tu casa en Valencia: pisos en Ruzafa, El Carmen, Cabanyal y más, visitas en el día y tasación al momento.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="es" className={`${display.variable} ${texto.variable} antialiased`}>
+      <body className="min-h-svh bg-cal text-tinta">{children}</body>
     </html>
   );
 }

@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
+/* Colores de Valencia: cal, piedra, terracota, azulejo y la noche. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cal: #f4efe6;
+  --cal-2: #ebe3d5;
+  --piedra: #cdbb9c;
+  --terracota: #b14e2c;
+  --azulejo: #1e4b8f;
+  --azulejo-oscuro: #163a70;
+  --noche: #15120f;
+  --tinta: #1a1612;
+  --tinta-suave: #5f574d;
+  --linea: #d9cfbe;
+  --radio: 10px;
+  --margen: clamp(1rem, 3.2vw, 2.75rem);
+
+  --paso-pequeno: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --paso-cuerpo: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --paso-entrada: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --paso-titulo: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --paso-gigante: clamp(3.4rem, 1rem + 8.6vw, 8.25rem);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cal: var(--cal);
+  --color-cal-2: var(--cal-2);
+  --color-piedra: var(--piedra);
+  --color-terracota: var(--terracota);
+  --color-azulejo: var(--azulejo);
+  --color-azulejo-oscuro: var(--azulejo-oscuro);
+  --color-noche: var(--noche);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-linea: var(--linea);
+  --font-display: var(--fuente-display);
+  --font-sans: var(--fuente-texto);
+  --text-pequeno: var(--paso-pequeno);
+  --text-cuerpo: var(--paso-cuerpo);
+  --text-entrada: var(--paso-entrada);
+  --text-titulo: var(--paso-titulo);
+  --text-gigante: var(--paso-gigante);
+  --radius-inmoit: var(--radio);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--cal);
+  color: var(--tinta);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--fuente-texto), system-ui, sans-serif;
+  font-size: var(--paso-cuerpo);
+  line-height: 1.55;
+}
+
+.display {
+  font-family: var(--fuente-display), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.marco {
+  padding-inline: var(--margen);
+}
+
+::selection {
+  background: var(--azulejo);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--azulejo);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
