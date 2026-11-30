@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, ViewTransition } from "react";
 import { ImagenIlustrativa } from "../Etiqueta";
 
 type Foto = { ruta: string; credito: string; ilustrativa: boolean };
@@ -44,15 +44,10 @@ export function Galeria({ fotos, titulo, slug }: { fotos: Foto[]; titulo: string
           data-cursor="Ampliar"
           className="relative aspect-[4/3] overflow-hidden rounded-inmoit bg-cal-2 md:col-span-3 md:row-span-2 md:aspect-auto md:h-[min(72svh,720px)]"
         >
-          <Image
-            src={principal.ruta}
-            alt={`${titulo}: foto principal`}
-            fill
-            priority
-            sizes="(min-width: 768px) 75vw, 100vw"
-            className="object-cover"
-            style={{ viewTransitionName: `foto-${slug}` }}
-          />
+          {/* Misma foto que la tarjeta: al entrar en la ficha crece desde ella. */}
+          <ViewTransition name={`foto-${slug}`} share="foto-crece" default="none">
+            <Image src={principal.ruta} alt={`${titulo}: foto principal`} fill priority sizes="(min-width: 768px) 75vw, 100vw" className="object-cover" />
+          </ViewTransition>
           {principal.ilustrativa && <ImagenIlustrativa className="absolute bottom-3 left-3" />}
         </button>
         {resto.slice(0, 2).map((f, i) => (

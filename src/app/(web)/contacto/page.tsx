@@ -4,6 +4,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { claseBoton } from "@/componentes/Boton";
 import { EstadoOficina } from "@/componentes/EstadoOficina";
+import { Mapa } from "@/componentes/mapa/Mapa";
 import { AGENCIA } from "@/datos/agencia";
 import { prisma } from "@/lib/db";
 
@@ -80,9 +81,15 @@ export default async function Contacto() {
             <div>
               <h2 className="text-pequeno text-tinta-suave">Horario</h2>
               <p className="mt-2">Lunes a viernes</p>
-              <p className="mt-1 text-[1rem] text-tinta-suave">De 10:00 a 14:00 y de 16:30 a 19:30..</p>
+              <p className="mt-1 text-[1rem] text-tinta-suave">De 10:00 a 14:00 y de 16:30 a 19:30.</p>
             </div>
           </div>
+          <Mapa
+            etiqueta="Mapa con la oficina de la calle de Cádiz"
+            marcas={[{ id: 0, lat: AGENCIA.lat, lng: AGENCIA.lng, texto: "INMOIT", titulo: AGENCIA.direccion }]}
+            vista={{ lat: AGENCIA.lat, lng: AGENCIA.lng, zoom: 15.5 }}
+            className="mt-6 aspect-[16/9]"
+          />
         </div>
       </section>
 

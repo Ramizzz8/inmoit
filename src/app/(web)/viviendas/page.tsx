@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CatalogoMapa } from "@/componentes/catalogo/CatalogoMapa";
 import { Filtros } from "@/componentes/catalogo/Filtros";
-import { TarjetaVivienda } from "@/componentes/TarjetaVivienda";
 import { buscarViviendas, slugsBarrios } from "@/lib/consultas";
+import { prisma } from "@/lib/db";
 import { parseFiltros } from "@/lib/filtros";
 
 export const metadata: Metadata = {
@@ -16,6 +17,8 @@ export default async function Catalogo({ searchParams }: PageProps<"/viviendas">
   const f = parseFiltros(sp, barrios.map((b) => b.slug));
   const viviendas = await buscarViviendas(f);
   const nombreBarrio = barrios.find((b) => b.slug === f.barrio)?.nombre;
+  // Con un barrio elegido, el mapa vuela hasta él.
+  const zona = f.barrio ? await prisma.barrio.findUnique({ where: { slug: f.barrio }, select: { lat: true, lng: true, zoom: true } }) : null;
 
   return (
     <div className="marco pt-28 pb-24 md:pt-36">
@@ -45,13 +48,7 @@ export default async function Catalogo({ searchParams }: PageProps<"/viviendas">
           </div>
         </div>
       ) : (
-        <ul className="mt-8 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {viviendas.map((v, i) => (
-            <li key={v.id}>
-              <TarjetaVivienda v={v} prioridad={i < 3} />
-            </li>
-          ))}
-        </ul>
+        <CatalogoMapa viviendas={viviendas} vista={zona} />
       )}
     </div>
   );

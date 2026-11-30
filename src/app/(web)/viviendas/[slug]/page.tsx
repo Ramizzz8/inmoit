@@ -4,10 +4,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { Etiqueta } from "@/componentes/Etiqueta";
+import { Cuota } from "@/componentes/ficha/Cuota";
 import { Galeria } from "@/componentes/ficha/Galeria";
+import { Mapa } from "@/componentes/mapa/Mapa";
 import { PedirVisita } from "@/componentes/ficha/PedirVisita";
 import { TarjetaVivienda } from "@/componentes/TarjetaVivienda";
 import { ESTADO_TEXTO, SITUACION_TEXTO, TIPO_TEXTO } from "@/datos/agencia";
+import { ultimoEuribor } from "@/lib/bce";
 import { aTarjeta, INCLUIR_TARJETA } from "@/lib/consultas";
 import { prisma } from "@/lib/db";
 import { euros, fecha, numero } from "@/lib/formato";
@@ -38,7 +41,7 @@ export default async function Ficha({ params }: PageProps<"/viviendas/[slug]">) 
   const v = await cargar(slug);
   if (!v) notFound();
 
-  const [huecos, parecidasRaw] = await Promise.all([
+  const [huecos, parecidasRaw, euribor] = await Promise.all([
     v.situacion === "VENDIDA" ? Promise.resolve([]) : huecosDeAgente(v.agenteId),
     prisma.vivienda.findMany({
       where: {
@@ -49,6 +52,7 @@ export default async function Ficha({ params }: PageProps<"/viviendas/[slug]">) 
       include: INCLUIR_TARJETA,
       take: 12,
     }),
+    ultimoEuribor(),
   ]);
   // Primero las del mismo barrio, luego las de precio parecido.
   const parecidas = parecidasRaw
@@ -126,6 +130,20 @@ export default async function Ficha({ params }: PageProps<"/viviendas/[slug]">) 
             ))}
           </dl>
           <p className="mt-4 text-pequeno text-tinta-suave">Publicada el {fecha(v.publicadaEn)}.{v.fotos.some((f) => !f.ilustrativa) ? "" : " Las fotos son ilustrativas."}</p>
+
+          {v.situacion !== "VENDIDA" && (
+            <div className="mt-14">
+              <Cuota precio={v.precio} euribor={euribor.valor} periodo={euribor.periodo?.toISOString() ?? null} fuente={euribor.fuente} />
+            </div>
+          )}
+
+          <h2 className="display mt-14 text-[2rem]">La zona</h2>
+          <Mapa
+            etiqueta={`Zona aproximada de la vivienda en ${v.barrio.nombre}`}
+            circulo={{ lat: v.lat, lng: v.lng, metros: 250 }}
+            className="mt-6 aspect-[4/3] sm:aspect-[16/9]"
+          />
+          <p className="mt-2 text-pequeno text-tinta-suave">Te enseñamos la zona, no el portal: la dirección exacta te la damos en la visita.</p>
 
           <h2 className="display mt-14 text-[2rem]">El barrio</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
