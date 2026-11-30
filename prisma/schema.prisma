@@ -1,0 +1,184 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum TipoVivienda {
+  PISO
+  ATICO
+  DUPLEX
+  CASA
+  ESTUDIO
+}
+
+enum EstadoVivienda {
+  A_REFORMAR
+  BUEN_ESTADO
+  REFORMADO
+  A_ESTRENAR
+}
+
+enum Situacion {
+  DISPONIBLE
+  RESERVADA
+  VENDIDA
+}
+
+enum EstadoVisita {
+  NUEVA
+  CONFIRMADA
+  HECHA
+  CANCELADA
+}
+
+enum EstadoVendedor {
+  NUEVO
+  CONTACTADO
+  TASACION_AGENDADA
+  CAPTADO
+  DESCARTADO
+}
+
+model Agente {
+  id        Int        @id @default(autoincrement())
+  slug      String     @unique
+  nombre    String
+  cargo     String
+  foto      String
+  telefono  String
+  whatsapp  String
+  email     String
+  bio       String     @db.Text
+  barrios   Barrio[]
+  viviendas Vivienda[]
+  visitas   Visita[]
+  usuarios  Usuario[]
+}
+
+model Barrio {
+  id          Int        @id @default(autoincrement())
+  slug        String     @unique
+  nombre      String
+  texto       String     @db.Text
+  lat         Float
+  lng         Float
+  zoom        Float
+  precioM2Ref Int
+  foto        String
+  fotoCredito String     @db.VarChar(500)
+  agenteId    Int
+  agente      Agente     @relation(fields: [agenteId], references: [id])
+  viviendas   Vivienda[]
+  vendedores  Vendedor[]
+}
+
+model Vivienda {
+  id           Int            @id @default(autoincrement())
+  slug         String         @unique
+  titulo       String
+  barrioId     Int
+  barrio       Barrio         @relation(fields: [barrioId], references: [id])
+  agenteId     Int
+  agente       Agente         @relation(fields: [agenteId], references: [id])
+  tipo         TipoVivienda
+  precio       Int
+  metros       Int
+  habitaciones Int
+  banos        Int
+  planta       Int
+  ascensor     Boolean
+  terraza      Boolean
+  garaje       Boolean
+  estado       EstadoVivienda
+  anio         Int
+  orientacion  String
+  certificado  String         @db.Char(1)
+  descripcion  String         @db.Text
+  lat          Float
+  lng          Float
+  situacion    Situacion      @default(DISPONIBLE)
+  destacada    Boolean        @default(false)
+  publicadaEn  DateTime       @default(now())
+  vendidaEn    DateTime?
+  creadaEn     DateTime       @default(now())
+  actualizadaEn DateTime      @updatedAt
+  fotos        Foto[]
+  visitas      Visita[]
+
+  @@index([situacion, precio])
+}
+
+model Foto {
+  id          Int      @id @default(autoincrement())
+  viviendaId  Int
+  vivienda    Vivienda @relation(fields: [viviendaId], references: [id], onDelete: Cascade)
+  ruta        String
+  orden       Int
+  credito     String   @db.VarChar(500)
+  ilustrativa Boolean  @default(true)
+}
+
+model Visita {
+  id             Int          @id @default(autoincrement())
+  viviendaId     Int
+  vivienda       Vivienda     @relation(fields: [viviendaId], references: [id], onDelete: Cascade)
+  agenteId       Int
+  agente         Agente       @relation(fields: [agenteId], references: [id])
+  inicio         DateTime
+  // true mientras no esté cancelada; null al cancelar para liberar el hueco
+  activa         Boolean?     @default(true)
+  nombre         String
+  telefono       String
+  email          String
+  mensaje        String?      @db.Text
+  estado         EstadoVisita @default(NUEVA)
+  creadaEn       DateTime     @default(now())
+  actualizadaPor String?
+
+  @@unique([agenteId, inicio, activa])
+}
+
+model Vendedor {
+  id             Int            @id @default(autoincrement())
+  barrioId       Int
+  barrio         Barrio         @relation(fields: [barrioId], references: [id])
+  tasacion       Json
+  minimo         Int
+  maximo         Int
+  nombre         String
+  telefono       String
+  email          String
+  franja         String
+  estado         EstadoVendedor @default(NUEVO)
+  creadoEn       DateTime       @default(now())
+  actualizadoPor String?
+}
+
+model Usuario {
+  id       Int     @id @default(autoincrement())
+  email    String  @unique
+  nombre   String
+  hash     String
+  esDemo   Boolean @default(false)
+  agenteId Int?
+  agente   Agente? @relation(fields: [agenteId], references: [id])
+}
+
+model Euribor {
+  id      Int      @id @default(autoincrement())
+  periodo DateTime @unique @db.Date
+  valor   Decimal  @db.Decimal(6, 3)
+}
+
+model Envio {
+  id       Int      @id @default(autoincrement())
+  ipHash   String   @db.VarChar(64)
+  tipo     String
+  creadoEn DateTime @default(now())
+
+  @@index([ipHash, tipo, creadoEn])
+}

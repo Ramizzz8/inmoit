@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Documentación interna y herramientas locales
+/docs/superpowers/
+/.superpowers/
+/.taste-skill/
+
+/src/generated/prisma
+!.env.example
+/src/generated/
+/test-results/
+/playwright-report/
