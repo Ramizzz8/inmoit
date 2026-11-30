@@ -35,6 +35,8 @@ COPY prisma/schema.prisma /migrar/prisma/schema.prisma
 COPY prisma/migrations /migrar/prisma/migrations
 COPY prisma.config.ts /migrar/prisma.config.ts
 COPY --chmod=755 docker/arranque.sh /arranque.sh
+# Carpeta de fotos subidas desde el panel (volumen en producción)
+RUN mkdir -p public/subidas && chown app:app public/subidas
 USER app
 EXPOSE 3000
 CMD ["/arranque.sh"]
