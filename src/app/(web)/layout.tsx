@@ -1,7 +1,7 @@
 import { Cabecera } from "@/componentes/Cabecera";
 import { Pie } from "@/componentes/Pie";
 
-export default function LayoutWeb({ children }: LayoutProps<"/">) {
+export default function LayoutWeb({ children }: { children: React.ReactNode }) {
   return (
     <>
       <a href="#contenido" className="sr-only z-[60] bg-white p-3 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">

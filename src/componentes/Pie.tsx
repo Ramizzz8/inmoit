@@ -89,6 +89,11 @@ export function Pie() {
                 Contacto
               </Link>
             </li>
+            <li>
+              <Link href="/panel" className="hover:underline">
+                Acceso agentes
+              </Link>
+            </li>
           </ul>
         </div>
         <div>

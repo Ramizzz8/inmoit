@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "Compra y vende tu casa en Valencia: pisos en Ruzafa, El Carmen, Cabanyal y más, visitas en el día y tasación al momento.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${display.variable} ${texto.variable} antialiased`}>
       <body className="min-h-svh bg-cal text-tinta">{children}</body>
